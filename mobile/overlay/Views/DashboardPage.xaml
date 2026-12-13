@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:TrafficMind.Mobile.Controls"
+             x:Class="TrafficMind.Mobile.Views.DashboardPage"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <controls:FlowDrawable x:Key="Flow" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="0,0,0,24">
+            <Grid HeightRequest="360">
+                <GraphicsView x:Name="Canvas" Drawable="{StaticResource Flow}" />
+                <VerticalStackLayout VerticalOptions="End" Padding="20,0,20,16" Spacing="6">
+                    <Label Text="Simulation · demo data" TextColor="{StaticResource Slow}" FontSize="12" />
+                    <Label x:Name="Headline" FontSize="34" FontAttributes="Bold" />
+                    <Slider x:Name="Scrub" Minimum="0" Maximum="60" ValueChanged="OnScrub"
+                            MinimumTrackColor="{StaticResource Flow}" MaximumTrackColor="{StaticResource Jam}" ThumbColor="White" />
+                </VerticalStackLayout>
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Padding="16,0">
+                <Border Style="{StaticResource PanelBorder}">
+                    <VerticalStackLayout>
+                        <Label Text="Network speed" TextColor="{StaticResource Muted}" />
+                        <Label x:Name="AvgLabel" FontSize="38" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource PanelBorder}">
+                    <VerticalStackLayout>
+                        <Label Text="Jammed corridors" TextColor="{StaticResource Muted}" />
+                        <Label x:Name="JamLabel" FontSize="38" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="TrafficMind.Mobile.Views.MapPage"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+        <maps:Map x:Name="TrafficMap" MapType="Street" IsShowingUser="False" />
+        <Label x:Name="Status" VerticalOptions="Start" HorizontalOptions="Center" Margin="0,60,0,0"
+               Padding="14,8" BackgroundColor="{StaticResource Panel}" TextColor="{StaticResource Text}" />
+    </Grid>
+</ContentPage>

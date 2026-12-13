@@ -1,0 +1,29 @@
+# Dev stack: SQL Server + ML service (+ API in the "full" profile).
+# Run the API from your IDE/terminal for debugging, or: docker compose --profile full up --build
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64          # required on Apple Silicon (runs under emulation)
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?Set SA_PASSWORD in .env}
+    ports: ["1433:1433"]
+    volumes: [sqldata:/var/opt/mssql]
+
+  ml-service:
+    build: ./ml-service
+    ports: ["8000:8000"]
+
+  api:
+    profiles: ["full"]
+    build: { context: ./backend, dockerfile: TrafficMind.API/Dockerfile }
+    depends_on: [sqlserver, ml-service]
+    ports: ["5100:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Server=sqlserver,1433;Database=TrafficMind;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env (32+ chars)}
+      MlService__BaseUrl: http://ml-service:8000
+
+volumes:
+  sqldata:

@@ -1,0 +1,36 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Machine Learning
+ml/data/raw/
+ml/data/interim/
+ml/data/processed/
+ml/artifacts/
+ml-service/**/*.pt
+ml-service/**/*.pth
+*.h5
+
+# Environment and secrets
+.env.*
+!.env.example
+secrets/
+
+# OS
+.DS_Store
+Thumbs.db

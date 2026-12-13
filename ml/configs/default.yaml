@@ -1,0 +1,7 @@
+# Initial experimental configuration (from the blueprint)
+dataset: metr-la          # metr-la | pems-bay (modelled independently)
+input_steps: 12           # 60 minutes of history at 5-minute sampling
+output_steps: 12          # predict the next 60 minutes
+split: { train: 0.7, val: 0.1, test: 0.2 }   # chronological, never shuffled
+missing_value: 0.0        # METR-LA encodes missing speed as 0
+seed: 42

@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="..\TrafficMind.Domain\TrafficMind.Domain.csproj" /></ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrafficMind.Mobile.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Ink">#0A0E14</Color>
+            <Color x:Key="Panel">#101722</Color>
+            <Color x:Key="Panel2">#151E2B</Color>
+            <Color x:Key="Line">#1F2B3B</Color>
+            <Color x:Key="Text">#E8EEF6</Color>
+            <Color x:Key="Muted">#8497AD</Color>
+            <Color x:Key="Flow">#2EE6A6</Color>
+            <Color x:Key="Slow">#FFB524</Color>
+            <Color x:Key="Jam">#FF3D6E</Color>
+            <Color x:Key="Model">#5B8CFF</Color>
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource Ink}" />
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Text}" />
+            </Style>
+            <Style TargetType="Border" x:Key="PanelBorder">
+                <Setter Property="BackgroundColor" Value="{StaticResource Panel}" />
+                <Setter Property="Stroke" Value="{StaticResource Line}" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+            <Style TargetType="Button" x:Key="Primary">
+                <Setter Property="BackgroundColor" Value="{StaticResource Model}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Text}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

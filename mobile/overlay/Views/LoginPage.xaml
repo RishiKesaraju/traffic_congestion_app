@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrafficMind.Mobile.Views.LoginPage"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+        <AbsoluteLayout x:Name="Lanes" />
+        <VerticalStackLayout x:Name="Card" VerticalOptions="Center" Margin="24" Spacing="14" Opacity="0">
+            <Label Text="TrafficMind" FontSize="40" FontAttributes="Bold" />
+            <Label Text="Predict the next hour of traffic, sensor by sensor." TextColor="{StaticResource Muted}" />
+            <Border Style="{StaticResource PanelBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Entry Placeholder="Email" Keyboard="Email" Text="{Binding Email}" />
+                    <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}" />
+                    <Label Text="{Binding Error}" TextColor="{StaticResource Jam}" />
+                    <Button Style="{StaticResource Primary}" Text="{Binding ButtonText}" Command="{Binding SignInCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

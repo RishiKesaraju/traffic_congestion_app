@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><UserSecretsId>trafficmind-api</UserSecretsId></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TrafficMind.Application\TrafficMind.Application.csproj" />
+    <ProjectReference Include="..\TrafficMind.Infrastructure\TrafficMind.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.*" PrivateAssets="all" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.*" />
+  </ItemGroup>
+</Project>

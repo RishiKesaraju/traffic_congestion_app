@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrafficMind.Mobile.Views.PredictPage"
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,60,20,24" Spacing="14">
+            <Label Text="Predict a sensor" FontSize="32" FontAttributes="Bold" />
+            <Border Style="{StaticResource PanelBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Picker Title="Sensor" ItemsSource="{Binding Sensors}" ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedSensor}" TextColor="{StaticResource Text}" TitleColor="{StaticResource Muted}" />
+                    <Picker Title="Horizon (minutes)" ItemsSource="{Binding Horizons}"
+                            SelectedItem="{Binding SelectedHorizon}" TextColor="{StaticResource Text}" TitleColor="{StaticResource Muted}" />
+                    <Button Style="{StaticResource Primary}" Text="Generate prediction" Command="{Binding RunCommand}" />
+                    <Label Text="{Binding Error}" TextColor="{StaticResource Jam}" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{Binding Summary}" TextColor="{Binding SummaryColor}" FontSize="22" FontAttributes="Bold" />
+            <GraphicsView x:Name="Chart" HeightRequest="280" />
+            <Label Text="Solid: observed. Dashed: predicted." TextColor="{StaticResource Muted}" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
